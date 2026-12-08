@@ -3,6 +3,27 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import axios from 'axios';
 
+const TOKEN_KEY = 'admin_token';
+
+/** Sends the admin token with every API call (all admin pages use the shared axios instance). */
+function applyAdminToken(token: string | null) {
+  if (token) {
+    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+  } else {
+    delete axios.defaults.headers.common['Authorization'];
+  }
+}
+
+/** The token's expiry (ms), or 0 when it can't be read. */
+function tokenExpiry(token: string): number {
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    return (payload.exp || 0) * 1000;
+  } catch {
+    return 0;
+  }
+}
+
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [username, setUsername] = useState('');
@@ -19,9 +40,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       });
       const data = res.data;
       
-      if (data.success) {
+      if (data.success && data.token) {
+        localStorage.setItem(TOKEN_KEY, data.token);
+        localStorage.removeItem('admin_auth');
+        applyAdminToken(data.token);
+        setPassword('');
         setIsAuthenticated(true);
-        localStorage.setItem('admin_auth', 'true');
       } else {
         setError(data.message || 'Invalid password');
       }
@@ -30,10 +54,36 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     }
   };
 
+  const logout = () => {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem('admin_auth');
+    applyAdminToken(null);
+    setIsAuthenticated(false);
+  };
+
   useEffect(() => {
-    if (localStorage.getItem('admin_auth') === 'true') {
+    localStorage.removeItem('admin_auth'); // the old flag is no longer a login
+    const saved = localStorage.getItem(TOKEN_KEY);
+    if (saved && tokenExpiry(saved) > Date.now()) {
+      applyAdminToken(saved);
       setIsAuthenticated(true);
+    } else {
+      localStorage.removeItem(TOKEN_KEY);
     }
+
+    // An expired or revoked token logs the admin out.
+    const interceptor = axios.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        const url: string = error?.config?.url || '';
+        if (error?.response?.status === 401 && url.includes('/api/admin') && !url.endsWith('/api/admin/login')) {
+          logout();
+          setError('Your session has expired. Please log in again.');
+        }
+        return Promise.reject(error);
+      }
+    );
+    return () => axios.interceptors.response.eject(interceptor);
   }, []);
 
   if (!isAuthenticated) {
@@ -115,8 +165,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="p-4 border-t border-gray-800">
           <button 
             onClick={() => {
-              localStorage.removeItem('admin_auth');
-              setIsAuthenticated(false);
+              logout();
             }}
             className="w-full py-2.5 text-sm text-gray-400 font-medium hover:text-white hover:bg-red-900/40 rounded-lg transition-colors border border-transparent hover:border-red-800/50"
           >

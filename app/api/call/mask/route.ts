@@ -62,35 +62,31 @@ export async function POST(req: Request) {
       );
     }
 
-    let resolvedTarget = targetNumber || ownerNumber;
-    let resolvedTargetName = targetName;
+    const digits = (v: any) => String(v || "").replace(/[^0-9]/g, "").slice(-10);
+    const fallbackNumber = process.env.DEFAULT_OWNER_NUMBER || "+919746910890";
 
-    // If target not directly provided, fetch via QR token
-    if (!resolvedTarget && qrToken) {
+    // Only the scanned tag's owner and emergency contacts (or the support line) may be called.
+    let resolvedTarget: string | undefined;
+    let resolvedTargetName = targetName;
+    const allowed = new Set<string>([digits(fallbackNumber)]);
+    let ownerOf: string | undefined;
+    let emergencyOf: { mobile: string; label: string } | undefined;
+
+    if (qrToken) {
       try {
-        const qrRes = await fetch(`https://api.vyraconnect.in/api/scan/${qrToken}`, {
-          cache: "no-store"
-        });
+        const qrRes = await fetch(`https://api.vyraconnect.in/api/scan/${encodeURIComponent(qrToken)}`, { cache: "no-store" });
         if (qrRes.ok) {
           const qrData = await qrRes.json();
           const cust = qrData?.qr?.customer;
-          
-          if (targetType === "emergency") {
-            const emergencyList = cust?.emergency_contacts || [];
-            const primaryContact = emergencyList.find((c: any) => c.is_primary) || emergencyList[0];
-            if (primaryContact && primaryContact.mobile) {
-              resolvedTarget = primaryContact.mobile;
-              resolvedTargetName = `Emergency (${primaryContact.name || primaryContact.relationship || 'Contact'})`;
-            } else if (cust?.emergencyContact) {
-              resolvedTarget = cust.emergencyContact;
-              resolvedTargetName = "Emergency Contact";
-            }
+          if (cust?.mobile) {
+            ownerOf = cust.mobile;
+            allowed.add(digits(cust.mobile));
           }
-          
-          // Fallback to owner if emergency not found or targetType is owner
-          if (!resolvedTarget && cust?.mobile) {
-            resolvedTarget = cust.mobile;
-            resolvedTargetName = "Vehicle Owner";
+          const emergencyList: any[] = cust?.emergency_contacts || [];
+          for (const c of emergencyList) if (c?.mobile) allowed.add(digits(c.mobile));
+          const primaryContact = emergencyList.find((c: any) => c.is_primary) || emergencyList[0];
+          if (primaryContact?.mobile) {
+            emergencyOf = { mobile: primaryContact.mobile, label: `Emergency (${primaryContact.name || primaryContact.relationship || "Contact"})` };
           }
         }
       } catch (e) {
@@ -98,8 +94,23 @@ export async function POST(req: Request) {
       }
     }
 
-    if (!resolvedTarget) {
-      resolvedTarget = process.env.DEFAULT_OWNER_NUMBER || "+919746910890";
+    const requested = targetNumber || ownerNumber;
+    if (requested) {
+      if (!allowed.has(digits(requested))) {
+        return NextResponse.json({ success: false, error: "This number is not linked to the scanned tag." }, { status: 403 });
+      }
+      resolvedTarget = requested;
+    } else if (targetType === "emergency" && emergencyOf) {
+      resolvedTarget = emergencyOf.mobile;
+      resolvedTargetName = emergencyOf.label;
+    } else if (ownerOf) {
+      resolvedTarget = ownerOf;
+      resolvedTargetName = "Vehicle Owner";
+    }
+
+    // The store-review demo account (+91 9999999999) is not a real owner: ring the support line instead.
+    if (!resolvedTarget || digits(resolvedTarget) === "9999999999") {
+      resolvedTarget = fallbackNumber;
     }
 
     const virtualNumber = process.env.EXOTEL_CALLER_ID || "04954269245";

@@ -143,6 +143,19 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
   const [registering, setRegistering] = useState(false);
   const [registrationError, setRegistrationError] = useState<string | null>(null);
 
+  // WhatsApp OTP proof of the owner's mobile number (required by the API to register)
+  const [otpStage, setOtpStage] = useState<"form" | "otp">("form");
+  const [otpCode, setOtpCode] = useState("");
+  const [otpLength, setOtpLength] = useState(6);
+  const [otpInfo, setOtpInfo] = useState<string | null>(null);
+  const [resendIn, setResendIn] = useState(0);
+
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const t = setTimeout(() => setResendIn((v) => v - 1), 1000);
+    return () => clearTimeout(t);
+  }, [resendIn]);
+
   // Safe phone dialer fallback for mobile web
   const triggerSafeDial = (phoneNumber: string) => {
     const cleanNumber = phoneNumber.replace(/[^0-9+]/g, "");
@@ -160,6 +173,11 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setRegistrationError(null);
+    if (name === "mobile" && otpStage === "otp") {
+      setOtpStage("form");
+      setOtpCode("");
+      setOtpInfo(null);
+    }
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -172,8 +190,8 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
 
     // 2. Mobile validation: exactly 10 digits
     const cleanMobile = formData.mobile.replace(/[^0-9]/g, "");
-    if (cleanMobile.length !== 10) {
-      return "Mobile number must be exactly 10 digits.";
+    if (!/^[6-9][0-9]{9}$/.test(cleanMobile)) {
+      return "Please enter a valid 10-digit mobile number.";
     }
 
     // 3. Vehicle type validation: required
@@ -195,8 +213,11 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
     // 5. Emergency Mobile if provided: must be 10 digits
     if (formData.emergencyMobile && formData.emergencyMobile.trim()) {
       const cleanEmerMobile = formData.emergencyMobile.replace(/[^0-9]/g, "");
-      if (cleanEmerMobile.length !== 10) {
-        return "Emergency contact mobile number must be exactly 10 digits.";
+      if (!/^[6-9][0-9]{9}$/.test(cleanEmerMobile)) {
+        return "Please enter a valid 10-digit emergency contact number.";
+      }
+      if (cleanEmerMobile === cleanMobile) {
+        return "The emergency contact must be a different number from yours.";
       }
     }
 
@@ -216,16 +237,44 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
       return;
     }
 
+    const cleanMobile = formData.mobile.replace(/[^0-9]/g, "");
     setRegistering(true);
     try {
+      // Step 1: send the OTP on WhatsApp.
+      if (otpStage === "form") {
+        const sent = await axios.post(`https://api.vyraconnect.in/api/auth/otp/send`, { mobile: cleanMobile, purpose: "REGISTER" });
+        setOtpLength(Number(sent.data?.otp_length) || 6);
+        setOtpCode("");
+        setOtpStage("otp");
+        setResendIn(Number(sent.data?.resend_after_seconds) || 30);
+        setOtpInfo(`We sent a ${Number(sent.data?.otp_length) || 6}-digit code on WhatsApp to +91 ${cleanMobile}.`);
+        return;
+      }
+
+      // Step 2: verify it, then register with the registration pass.
+      const code = otpCode.replace(/[^0-9]/g, "");
+      if (code.length !== otpLength) {
+        setRegistrationError(`Please enter the ${otpLength}-digit OTP sent on WhatsApp.`);
+        return;
+      }
+      const verified = await axios.post(`https://api.vyraconnect.in/api/auth/otp/verify`, { mobile: cleanMobile, otp: code });
+      if (verified.data?.is_existing_user) {
+        setRegistrationError("This mobile number already has a Vyra Connect account. Open the Vyra Connect app to add this tag, or contact support.");
+        return;
+      }
+      const registrationToken = verified.data?.registration_token;
+
       const cleanPlate = formData.registrationNumber.replace(/\s+/g, "").toUpperCase();
       const payload = {
         ...formData,
         registrationNumber: cleanPlate,
-        mobile: formData.mobile.replace(/[^0-9]/g, "")
+        mobile: cleanMobile,
+        registration_token: registrationToken
       };
 
       await axios.post(`https://api.vyraconnect.in/api/scan/${resolvedToken}/register`, payload);
+      setOtpStage("form");
+      setOtpInfo(null);
 
       setQrData({
         id: qrData?.id || "qr-registered",
@@ -474,12 +523,62 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
               </div>
             </div>
 
+            {otpStage === "otp" && (
+              <div className="bg-emerald-950/40 rounded-2xl p-4 border border-emerald-500/30 space-y-3 mt-6">
+                <div className="flex items-center gap-2 text-emerald-300 font-bold text-sm">
+                  <ShieldCheck className="w-4 h-4" /> Verify your mobile number
+                </div>
+                {otpInfo && <p className="text-gray-300 text-xs">{otpInfo}</p>}
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  name="otp"
+                  id="otp"
+                  autoFocus
+                  maxLength={otpLength}
+                  value={otpCode}
+                  onChange={(e) => { setRegistrationError(null); setOtpCode(e.target.value.replace(/[^0-9]/g, "")); }}
+                  className="block w-full rounded-xl border border-white/15 bg-black/40 text-white text-center text-xl tracking-[0.5em] p-3 font-mono focus:border-emerald-400 outline-none"
+                  placeholder={"•".repeat(otpLength)}
+                />
+                <div className="flex justify-between text-xs">
+                  <button
+                    type="button"
+                    onClick={() => { setOtpStage("form"); setOtpCode(""); setOtpInfo(null); }}
+                    className="text-gray-400 hover:text-white"
+                  >
+                    Change number
+                  </button>
+                  <button
+                    type="button"
+                    disabled={resendIn > 0 || registering}
+                    onClick={async () => {
+                      setRegistrationError(null);
+                      try {
+                        const sent = await axios.post(`https://api.vyraconnect.in/api/auth/otp/send`, { mobile: formData.mobile.replace(/[^0-9]/g, ""), purpose: "REGISTER" });
+                        setResendIn(Number(sent.data?.resend_after_seconds) || 30);
+                        setOtpInfo("A new code was sent on WhatsApp.");
+                      } catch (err: any) {
+                        setRegistrationError(err.response?.data?.error || "Could not resend the OTP. Please try again.");
+                      }
+                    }}
+                    className="text-emerald-300 hover:text-white disabled:text-gray-500"
+                  >
+                    {resendIn > 0 ? `Resend in ${resendIn}s` : "Resend OTP"}
+                  </button>
+                </div>
+              </div>
+            )}
+
             <button
               type="submit"
               disabled={registering}
               className="w-full flex justify-center py-4 px-4 rounded-xl shadow-lg text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 focus:outline-none disabled:opacity-70 transition duration-150 ease-in-out mt-6"
             >
-              {registering ? "Activating Tag..." : "Activate Tag with Masked Call Protection"}
+              {registering
+                ? (otpStage === "form" ? "Sending OTP on WhatsApp..." : "Activating Tag...")
+                : (otpStage === "form" ? "Verify Mobile on WhatsApp & Activate" : "Verify OTP & Activate Tag")}
             </button>
           </form>
         </div>

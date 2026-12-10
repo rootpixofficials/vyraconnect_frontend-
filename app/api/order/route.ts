@@ -33,16 +33,9 @@ function saveOrderToFile(order: any) {
   }
 }
 
+// Orders / messages hold customers' personal details: never list them publicly.
 export async function GET() {
-  try {
-    if (fs.existsSync(ORDERS_FILE)) {
-      const content = fs.readFileSync(ORDERS_FILE, "utf-8");
-      return NextResponse.json(JSON.parse(content));
-    }
-    return NextResponse.json([]);
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
-  }
+  return NextResponse.json({ error: "Not found" }, { status: 404 });
 }
 
 export async function POST(req: Request) {

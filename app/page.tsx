@@ -85,7 +85,7 @@ export default function Home() {
                   {/* Clean Visual of the Real Vyra Smart Tag Card */}
                   <div className="relative w-full aspect-[1024/637] rounded-2xl overflow-hidden shadow-2xl transition-transform duration-500 group-hover:scale-[1.03]">
                     <Image 
-                      src="/images/vyra-tag-card.webp" 
+                      src="/images/vyra-tag-card-v2.webp" 
                       alt="Vyra Connect Smart QR Tag" 
                       fill 
                       className="object-contain"
@@ -343,7 +343,7 @@ export default function Home() {
               <div className="md:col-span-6 flex justify-center">
                 <div className="relative w-full max-w-md aspect-[1024/637] rounded-2xl overflow-hidden shadow-2xl">
                   <Image 
-                    src="/images/vyra-tag-card.webp" 
+                    src="/images/vyra-tag-card-v2.webp" 
                     alt="Vyra Smart Tag Kit" 
                     fill 
                     className="object-contain"

@@ -37,8 +37,8 @@ export default function Features() {
       badgeColor: "text-red-400 bg-red-500/10 border-red-500/30",
       items: [
         {
-          title: "Lost Mode",
-          description: "Help people reach you and share helpful location tips when your vehicle needs assistance or recovery.",
+          title: "Instant Assistance",
+          description: "Let bystanders or authorities reach you immediately during roadside incidents, towing, or urgent vehicle needs.",
           icon: ShieldCheck
         },
         {

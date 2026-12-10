@@ -5,7 +5,7 @@ import Link from "next/link";
 import FadeIn from "@/components/FadeIn";
 import { 
   ShieldCheck, PhoneOff, Bell, Car, QrCode, ArrowRight, 
-  FileText, Users, ShoppingCart, Check, Sparkles 
+  FileText, Users, ShoppingCart, Check, Sparkles, AlertTriangle 
 } from "lucide-react";
 
 export default function Home() {
@@ -20,10 +20,10 @@ export default function Home() {
           Clear, powerful hero. Immediate 5-second understanding.
           ========================================================================= */}
       <section className="pt-8 sm:pt-14 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
-          {/* Left: Message & Primary Action (7 cols) */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+          {/* Left: Message & Primary Action (6 cols) */}
+          <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
             <FadeIn>
               
               {/* Product Badge */}
@@ -71,19 +71,19 @@ export default function Home() {
             </FadeIn>
           </div>
 
-          {/* Right: The Actual Vyra Product Card Visual (5 cols) */}
-          <div className="lg:col-span-5 flex justify-center">
-            <FadeIn delay={0.15} className="w-full max-w-md">
+          {/* Right: The Actual Vyra Product Card Visual (6 cols) */}
+          <div className="lg:col-span-6 flex justify-center lg:justify-end">
+            <FadeIn delay={0.15} className="w-full max-w-xl">
               <div className="relative group">
                 
                 {/* Subtle Back Glow */}
                 <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-blue-600/20 rounded-[2.5rem] blur-2xl group-hover:blur-3xl transition-all opacity-80" />
                 
                 {/* Product Card Container */}
-                <div className="relative rounded-[2.5rem] bg-gradient-to-b from-white/10 via-black/40 to-black/80 border border-white/15 p-6 sm:p-8 backdrop-blur-xl shadow-2xl">
+                <div className="relative rounded-[2.5rem] bg-gradient-to-b from-white/10 via-black/40 to-black/80 border border-white/15 p-4 sm:p-5 backdrop-blur-xl shadow-2xl">
                   
                   {/* Clean Visual of the Real Vyra Smart Tag Card */}
-                  <div className="relative w-full aspect-[1024/646] rounded-2xl overflow-hidden shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
+                  <div className="relative w-full aspect-[1024/637] rounded-2xl overflow-hidden shadow-2xl transition-transform duration-500 group-hover:scale-[1.03]">
                     <Image 
                       src="/images/vyra-tag-card.webp" 
                       alt="Vyra Connect Smart QR Tag" 
@@ -94,7 +94,7 @@ export default function Home() {
                   </div>
 
                   {/* Product Caption Bar */}
-                  <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-gray-300">
+                  <div className="mt-4 pt-3.5 border-t border-white/10 flex items-center justify-between text-xs text-gray-300 px-1">
                     <span className="font-semibold text-white">Vyra Smart Tag Kit</span>
                     <span className="text-cyan-300 font-mono font-medium">1 Scan &bull; 100% Private</span>
                   </div>
@@ -280,12 +280,12 @@ export default function Home() {
           {/* Feature 2 */}
           <FadeIn delay={0.2}>
             <div className="bg-white/5 border border-white/10 rounded-3xl p-7 hover:bg-white/[0.08] transition-all h-full">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-5">
-                <ShieldCheck className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center mb-5">
+                <AlertTriangle className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-white mb-2">Lost Mode</h3>
+              <h3 className="text-lg font-bold text-white mb-2">Emergency Contact</h3>
               <p className="text-gray-400 text-sm leading-relaxed">
-                Help people reach you when your vehicle needs assistance, parking relocation, or recovery.
+                Connect scanners to your trusted emergency contacts in one tap with 100% phone number privacy.
               </p>
             </div>
           </FadeIn>
@@ -341,7 +341,7 @@ export default function Home() {
               
               {/* Product Visual */}
               <div className="md:col-span-6 flex justify-center">
-                <div className="relative w-full max-w-sm aspect-[1024/646] rounded-2xl overflow-hidden shadow-2xl">
+                <div className="relative w-full max-w-md aspect-[1024/637] rounded-2xl overflow-hidden shadow-2xl">
                   <Image 
                     src="/images/vyra-tag-card.webp" 
                     alt="Vyra Smart Tag Kit" 
@@ -374,10 +374,6 @@ export default function Home() {
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-cyan-400 shrink-0" />
                     <span>Weatherproof QR Smart Sticker</span>
-                  </li>
-                  <li className="flex items-center gap-2.5">
-                    <Check className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span>Keyring Scanner Tag</span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Check className="w-4 h-4 text-cyan-400 shrink-0" />

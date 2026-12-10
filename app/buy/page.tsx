@@ -144,8 +144,8 @@ Please confirm my order and share delivery details!`;
           <FadeIn direction="right">
             
             {/* Real Product Card Mockup */}
-            <div className="rounded-3xl bg-gradient-to-b from-white/10 to-black/60 border border-white/15 p-6 backdrop-blur-xl shadow-2xl">
-              <div className="relative w-full aspect-[1024/646] rounded-2xl overflow-hidden mb-5 shadow-lg">
+            <div className="rounded-3xl bg-gradient-to-b from-white/10 to-black/60 border border-white/15 p-5 sm:p-6 backdrop-blur-xl shadow-2xl">
+              <div className="relative w-full aspect-[1024/637] rounded-2xl overflow-hidden mb-5 shadow-lg">
                 <Image 
                   src="/images/vyra-tag-card.webp" 
                   alt="Vyra Smart Tag Kit" 
@@ -181,10 +181,6 @@ Please confirm my order and share delivery details!`;
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-cyan-400 shrink-0" />
                   <span>Weatherproof QR Smart Sticker</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-cyan-400 shrink-0" />
-                  <span>Keyring Scanner Tag</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-cyan-400 shrink-0" />

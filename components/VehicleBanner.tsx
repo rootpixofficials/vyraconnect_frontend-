@@ -66,6 +66,7 @@ export default function VehicleBanner({
           src={current.src}
           alt={current.alt}
           fill
+          sizes="100vw"
           priority
           className="object-cover object-center lg:object-right select-none transition-opacity duration-700"
         />

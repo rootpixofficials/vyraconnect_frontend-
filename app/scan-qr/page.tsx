@@ -129,7 +129,7 @@ export default function ScanQR() {
                 type="text" 
                 value={plateInput}
                 onChange={(e) => setPlateInput(e.target.value.toUpperCase())}
-                placeholder="e.g. KL 11 AZ 7777" 
+                placeholder="e.g. KL 01 AB 1234" 
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-center text-xl font-mono font-bold tracking-widest text-white outline-none focus:border-cyan-400 transition"
               />
               <button 

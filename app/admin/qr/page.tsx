@@ -1089,7 +1089,7 @@ export default function QRManagementPage() {
                           <input
                             type="text"
                             required
-                            placeholder="e.g. KL 10 AV 4099"
+                            placeholder="e.g. KL 01 AB 1234"
                             value={vehRegNumber}
                             onChange={(e) => setVehRegNumber(e.target.value.toUpperCase())}
                             className="w-full border border-gray-300 rounded-lg p-2 text-xs font-mono uppercase"
@@ -1115,7 +1115,7 @@ export default function QRManagementPage() {
                           <label className="block text-[11px] font-bold text-gray-700 mb-1">Make</label>
                           <input
                             type="text"
-                            placeholder="e.g. Porsche"
+                            placeholder="Enter vehicle make"
                             value={vehMake}
                             onChange={(e) => setVehMake(e.target.value)}
                             className="w-full border border-gray-300 rounded-lg p-2 text-xs"
@@ -1125,7 +1125,7 @@ export default function QRManagementPage() {
                           <label className="block text-[11px] font-bold text-gray-700 mb-1">Model</label>
                           <input
                             type="text"
-                            placeholder="e.g. Taycan"
+                            placeholder="Enter vehicle model"
                             value={vehModel}
                             onChange={(e) => setVehModel(e.target.value)}
                             className="w-full border border-gray-300 rounded-lg p-2 text-xs"
@@ -1135,7 +1135,7 @@ export default function QRManagementPage() {
                           <label className="block text-[11px] font-bold text-gray-700 mb-1">Color</label>
                           <input
                             type="text"
-                            placeholder="e.g. White"
+                            placeholder="Enter vehicle color"
                             value={vehColor}
                             onChange={(e) => setVehColor(e.target.value)}
                             className="w-full border border-gray-300 rounded-lg p-2 text-xs"

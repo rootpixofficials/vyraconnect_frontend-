@@ -88,6 +88,7 @@ export default function Home() {
                       src="/images/vyra-tag-card-v2.webp" 
                       alt="Vyra Connect Smart QR Tag" 
                       fill 
+                      sizes="(max-width: 1024px) 100vw, 576px"
                       className="object-contain"
                       priority 
                     />
@@ -346,6 +347,7 @@ export default function Home() {
                     src="/images/vyra-tag-card-v2.webp" 
                     alt="Vyra Smart Tag Kit" 
                     fill 
+                    sizes="(max-width: 768px) 100vw, 448px"
                     className="object-contain"
                   />
                 </div>

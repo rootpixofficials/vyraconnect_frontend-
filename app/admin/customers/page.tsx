@@ -983,7 +983,7 @@ export default function CustomersPage() {
                     onChange={e => setFormData({ ...formData, full_name: e.target.value })}
                     className="w-full border-2 border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:border-emerald-500 focus:ring-0 outline-none transition-colors"
                     required
-                    placeholder="e.g. Shanavas"
+                    placeholder="Enter customer full name"
                   />
                 </div>
 
@@ -997,7 +997,7 @@ export default function CustomersPage() {
                     onChange={e => setFormData({ ...formData, mobile: e.target.value })}
                     className="w-full border-2 border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:border-emerald-500 focus:ring-0 outline-none transition-colors font-mono"
                     required
-                    placeholder="e.g. 9645910890"
+                    placeholder="Enter 10-digit mobile number"
                   />
                 </div>
 
@@ -1010,7 +1010,7 @@ export default function CustomersPage() {
                     value={formData.email}
                     onChange={e => setFormData({ ...formData, email: e.target.value })}
                     className="w-full border-2 border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:border-emerald-500 focus:ring-0 outline-none transition-colors"
-                    placeholder="customer@example.com"
+                    placeholder="Enter email address"
                   />
                 </div>
 
@@ -1032,7 +1032,7 @@ export default function CustomersPage() {
                       value={formData.vehiclePlate}
                       onChange={e => setFormData({ ...formData, vehiclePlate: e.target.value })}
                       className="w-full border-2 border-slate-200 rounded-xl px-4 py-2 text-sm font-semibold focus:border-blue-400 focus:ring-0 outline-none transition-colors font-mono uppercase"
-                      placeholder="e.g. KL55AC1818 or 24BH1245"
+                      placeholder="e.g. KL01AB1234 or 24BH1234"
                     />
                   </div>
 
@@ -1071,7 +1071,7 @@ export default function CustomersPage() {
                       value={formData.emergencyName}
                       onChange={e => setFormData({ ...formData, emergencyName: e.target.value })}
                       className="w-full border-2 border-slate-200 rounded-xl px-4 py-2 text-sm font-semibold focus:border-red-400 focus:ring-0 outline-none transition-colors"
-                      placeholder="e.g. Muhammad Muneer"
+                      placeholder="Enter emergency contact name"
                     />
                   </div>
 
@@ -1085,7 +1085,7 @@ export default function CustomersPage() {
                         value={formData.emergencyMobile}
                         onChange={e => setFormData({ ...formData, emergencyMobile: e.target.value })}
                         className="w-full border-2 border-slate-200 rounded-xl px-4 py-2 text-sm font-semibold focus:border-red-400 focus:ring-0 outline-none transition-colors font-mono"
-                        placeholder="e.g. 9539230000"
+                        placeholder="Enter 10-digit mobile number"
                       />
                     </div>
                     <div>

@@ -207,7 +207,7 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
     const standardPlateRegex = /^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$/;
     const bhPlateRegex = /^[0-9]{2}BH[0-9]{4}[A-Z]{0,2}$/;
     if (!standardPlateRegex.test(cleanPlate) && !bhPlateRegex.test(cleanPlate)) {
-      return "Invalid vehicle number. Accepted formats: KL00X0000 (e.g. KL55A1234), KL00XX0000 (e.g. KL55AC1818), or 24BH1245.";
+      return "Invalid vehicle number. Accepted formats: KL00X0000 (e.g. KL01A1234), KL00XX0000 (e.g. KL01AB1234), or 24BH1234.";
     }
 
     // 5. Emergency Mobile if provided: must be 10 digits
@@ -393,7 +393,7 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
                   value={formData.name}
                   onChange={handleInputChange}
                   className="block w-full rounded-xl border border-white/15 bg-black/40 text-white text-sm p-3 focus:border-cyan-400 outline-none"
-                  placeholder="e.g. Mohammed Nihal"
+                  placeholder="Enter your full name"
                 />
                 <p className="text-[10px] text-gray-400 mt-1">At least 3 letters required</p>
               </div>
@@ -409,7 +409,7 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
                   value={formData.mobile}
                   onChange={handleInputChange}
                   className="block w-full rounded-xl border border-white/15 bg-black/40 text-white text-sm p-3 font-mono focus:border-cyan-400 outline-none"
-                  placeholder="e.g. 9746910890"
+                  placeholder="Enter 10-digit mobile number"
                 />
                 <p className="text-[10px] text-gray-400 mt-1">Must be exactly 10 digits</p>
               </div>
@@ -423,7 +423,7 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
                   value={formData.email}
                   onChange={handleInputChange}
                   className="block w-full rounded-xl border border-white/15 bg-black/40 text-white text-sm p-3 focus:border-cyan-400 outline-none"
-                  placeholder="john@example.com (optional)"
+                  placeholder="Enter email address (optional)"
                 />
               </div>
 
@@ -455,9 +455,9 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
                     value={formData.registrationNumber}
                     onChange={handleInputChange}
                     className="block w-full rounded-xl border border-white/15 bg-black/40 text-white text-sm p-3 uppercase font-mono focus:border-cyan-400 outline-none"
-                    placeholder="e.g. KL55AC1818"
+                    placeholder="e.g. KL01AB1234"
                   />
-                  <p className="text-[10px] text-cyan-300/80 mt-1">e.g. KL00X0000, KL00XX0000, or 24BH1245</p>
+                  <p className="text-[10px] text-cyan-300/80 mt-1">e.g. KL01A1234, KL01AB1234, or 24BH1234</p>
                 </div>
               </div>
             </div>
@@ -481,7 +481,7 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
                   value={formData.emergencyName}
                   onChange={handleInputChange}
                   className="block w-full rounded-xl border border-white/15 bg-black/40 text-white text-sm p-3 focus:border-red-400 outline-none"
-                  placeholder="e.g. Sarah Doe"
+                  placeholder="Enter emergency contact name"
                 />
               </div>
 
@@ -517,7 +517,7 @@ export default function ScanClient({ initialToken, initialQrData }: ScanClientPr
                     value={formData.emergencyMobile}
                     onChange={handleInputChange}
                     className="block w-full rounded-xl border border-white/15 bg-black/40 text-white text-sm p-3 font-mono focus:border-red-400 outline-none"
-                    placeholder="9746910890"
+                    placeholder="Enter 10-digit mobile number"
                   />
                 </div>
               </div>

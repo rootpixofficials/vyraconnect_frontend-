@@ -340,7 +340,7 @@ export default function MaskedCallModal({
                   type="tel"
                   value={scannerPhone}
                   onChange={(e) => setScannerPhone(e.target.value)}
-                  placeholder="e.g. 9876543210"
+                  placeholder="Enter 10-digit mobile number"
                   maxLength={15}
                   required
                   className="w-full bg-black/40 border border-white/15 rounded-xl px-4 py-3 text-white font-mono text-base outline-none focus:border-cyan-400 transition"

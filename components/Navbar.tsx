@@ -52,6 +52,7 @@ export default function Navbar() {
                 src="/vyra-logo-navbar.png" 
                 alt="Vyra Connect" 
                 fill 
+                sizes="(max-width: 640px) 144px, 176px"
                 className="object-contain object-left" 
                 priority 
               />

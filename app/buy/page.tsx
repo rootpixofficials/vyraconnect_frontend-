@@ -150,6 +150,7 @@ Please confirm my order and share delivery details!`;
                   src="/images/vyra-tag-card-v2.webp" 
                   alt="Vyra Smart Tag Kit" 
                   fill 
+                  sizes="(max-width: 1024px) 100vw, 440px"
                   className="object-contain" 
                   priority 
                 />
@@ -275,7 +276,7 @@ Please confirm my order and share delivery details!`;
                       value={formData.name} 
                       onChange={handleInputChange} 
                       required
-                      placeholder="e.g. Rahul Sharma" 
+                      placeholder="Enter your full name" 
                       className="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm outline-none focus:border-cyan-400 transition" 
                     />
                   </div>
@@ -288,7 +289,7 @@ Please confirm my order and share delivery details!`;
                       value={formData.phone} 
                       onChange={handleInputChange} 
                       required
-                      placeholder="+91 98765 43210" 
+                      placeholder="Enter 10-digit mobile number" 
                       className="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm outline-none focus:border-cyan-400 transition" 
                     />
                   </div>
@@ -315,7 +316,7 @@ Please confirm my order and share delivery details!`;
                       name="city" 
                       value={formData.city} 
                       onChange={handleInputChange} 
-                      placeholder="e.g. Calicut" 
+                      placeholder="Enter city or district" 
                       className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm outline-none focus:border-cyan-400 transition" 
                     />
                   </div>
@@ -326,7 +327,7 @@ Please confirm my order and share delivery details!`;
                       name="state" 
                       value={formData.state} 
                       onChange={handleInputChange} 
-                      placeholder="Kerala" 
+                      placeholder="Enter state" 
                       className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm outline-none focus:border-cyan-400 transition" 
                     />
                   </div>
@@ -337,7 +338,7 @@ Please confirm my order and share delivery details!`;
                       name="pincode" 
                       value={formData.pincode} 
                       onChange={handleInputChange} 
-                      placeholder="e.g. 676552" 
+                      placeholder="Enter 6-digit PIN code" 
                       className="w-full bg-black/40 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm outline-none focus:border-cyan-400 transition" 
                     />
                   </div>
@@ -352,7 +353,7 @@ Please confirm my order and share delivery details!`;
                     type="text" 
                     value={plateNumber} 
                     onChange={(e) => setPlateNumber(e.target.value.toUpperCase())} 
-                    placeholder="e.g. KL 55 BH 1234" 
+                    placeholder="e.g. KL 01 AB 1234" 
                     className="w-full bg-black/40 border border-white/10 rounded-xl px-3.5 py-2.5 text-white text-sm uppercase font-mono outline-none focus:border-cyan-400 transition" 
                   />
                 </div>

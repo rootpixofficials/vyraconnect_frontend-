@@ -98,7 +98,7 @@ export default function ContactForm({ origin = "Website Contact Form" }: Contact
             onChange={handleChange}
             required
             className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition" 
-            placeholder="John Doe" 
+            placeholder="Enter your full name" 
           />
         </div>
         <div>
@@ -110,7 +110,7 @@ export default function ContactForm({ origin = "Website Contact Form" }: Contact
             onChange={handleChange}
             required
             className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition" 
-            placeholder="john@example.com" 
+            placeholder="Enter your email address" 
           />
         </div>
       </div>
@@ -124,7 +124,7 @@ export default function ContactForm({ origin = "Website Contact Form" }: Contact
             value={formData.phone}
             onChange={handleChange}
             className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition" 
-            placeholder="+91 98765 43210" 
+            placeholder="Enter your phone number" 
           />
         </div>
         <div>

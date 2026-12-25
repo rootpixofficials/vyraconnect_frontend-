@@ -536,7 +536,7 @@ export default function VehiclesPage() {
                     onChange={e => setFormData({ ...formData, registration_number: e.target.value.toUpperCase() })}
                     className="w-full border-2 border-slate-200 rounded-xl px-4 py-2.5 text-sm font-mono font-black uppercase focus:border-blue-500 focus:ring-0 outline-none transition-colors"
                     required
-                    placeholder="e.g. KL-07-CD-1234"
+                    placeholder="e.g. KL-01-AB-1234"
                   />
                 </div>
 
@@ -549,7 +549,7 @@ export default function VehiclesPage() {
                       type="text"
                       value={formData.make}
                       onChange={e => setFormData({ ...formData, make: e.target.value })}
-                      placeholder="e.g. Hyundai"
+                      placeholder="Enter vehicle make"
                       className="w-full border-2 border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:border-blue-500 focus:ring-0 outline-none transition-colors"
                       required
                     />
@@ -562,7 +562,7 @@ export default function VehiclesPage() {
                       type="text"
                       value={formData.model}
                       onChange={e => setFormData({ ...formData, model: e.target.value })}
-                      placeholder="e.g. Creta"
+                      placeholder="Enter vehicle model"
                       className="w-full border-2 border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:border-blue-500 focus:ring-0 outline-none transition-colors"
                       required
                     />
